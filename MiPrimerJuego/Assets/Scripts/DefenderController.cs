@@ -3,22 +3,34 @@ using UnityEngine;
 
 public class DefenderController : MonoBehaviour
 {
-    public float moveSpeed = 2;
-    public Rigidbody2D defenderBody;
-    public float deadzone = -19;
+    [SerializeField] private float moveSpeed = 2;
+    private Rigidbody2D defenderBody;
+    private float deadzone = -19;
+
+    private float tacklePositionX;
+    private Vector2 startPosition;
+
+    private enum defenderState
+    {
+        RUNNING,
+        AIR_TACKLE,
+        SLIDE_TACKLE
+    }
+
+    private defenderState state;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         defenderBody = GetComponent<Rigidbody2D>();
-        int randomNumber = Random.Range(1, 3);
-        int randomForce = Random.Range(1, 500);
-        
+        startPosition = transform.position;
+        state = defenderState.RUNNING;
+
+
+        tacklePositionX = Random.Range(9, 6);
         defenderBody.linearVelocity = Vector2.left * moveSpeed;
 
-        if (randomNumber % 2 == 0) {
-            defenderBody.AddForceY(randomForce);
-        }
+        
 
     }
 
@@ -34,6 +46,37 @@ public class DefenderController : MonoBehaviour
         {
             Debug.Log("Defender deleted.");
             Destroy(gameObject);
+        }
+
+        switch (state)
+        {
+            
+            case defenderState.RUNNING:
+               if (transform.position.x < (startPosition.x - tacklePositionX))
+                {
+                    int randomNumber = Random.Range(1, 3);
+                    
+
+                    if (randomNumber % 2 == 0)
+                    {
+                        state = defenderState.AIR_TACKLE;
+                    } else
+                    {
+                        state = defenderState.SLIDE_TACKLE;
+                    }
+
+
+                }
+                break;
+            case defenderState.AIR_TACKLE:
+                int randomForce = Random.Range(100, 300);
+                defenderBody.AddForceY(randomForce);
+                defenderBody.gravityScale = 0.5f;
+
+                state = defenderState.SLIDE_TACKLE;
+                break;
+            case defenderState.SLIDE_TACKLE:
+                break;
         }
     }
 

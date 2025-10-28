@@ -9,4 +9,9 @@ public class GameEvents
     {
         onPointsEarned?.Invoke(points);
     }
+
+    public static void PlayerDied()
+    {
+
+    }
 }

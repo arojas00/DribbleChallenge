@@ -28,6 +28,7 @@ public class LogicManager : MonoBehaviour
     [ContextMenu("Increase Score")]  
     private void addScore(int addNumber)
     {
+
         playerScore += addNumber;
         scoreText.text = playerScore.ToString();
     }

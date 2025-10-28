@@ -822,7 +822,7 @@ MonoBehaviour:
   defenderBody: {fileID: 2692626045830070995, guid: 2e13fd654bfefac4a8d4107fe00e0476, type: 3}
   spawnRate: 2.3
   logic: {fileID: 0}
-  speedLimit: 10
+  speedLimit: 15
 --- !u!4 &1231247709
 Transform:
   m_ObjectHideFlags: 0
@@ -1226,7 +1226,7 @@ Transform:
   m_GameObject: {fileID: 1729535637}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.41, y: -2.88, z: 0}
+  m_LocalPosition: {x: -7.07, y: -3.09, z: 0}
   m_LocalScale: {x: 1.6911, y: 1.6911, z: 1.6911}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1245,14 +1245,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0dcaafa8e4e921243bec330d1e2bd448, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  jumpSpeed: 150
-  moveXSpeed: 2
+  jumpForce: 10
+  jumpTime: 0.3
+  dashingPower: 450
+  dashingTime: 0.3
+  dashingCooldown: 1
+  dashReturnVelocity: 2
   playerBody: {fileID: 1729535642}
-  isTouchingGrass: 1
   groundCheck: {fileID: 1047802266}
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
+  groundDistance: 0.2
   manager: {fileID: 0}
   playerIsAlive: 1
 --- !u!50 &1729535642
@@ -1267,10 +1271,10 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 0.4
+  m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 5
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
